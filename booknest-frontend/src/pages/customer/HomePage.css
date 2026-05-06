@@ -1,0 +1,62 @@
+/* HomePage.css */
+.hero {
+  background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+  color: #fff;
+  padding: 100px 20px;
+  text-align: center;
+}
+.hero-content { max-width: 700px; margin: 0 auto; }
+.hero h1 { font-size: 3rem; font-weight: 900; line-height: 1.2; margin-bottom: 18px; }
+.hero h1 span { color: #f39c12; }
+.hero p { font-size: 1.2rem; color: rgba(255,255,255,0.85); margin-bottom: 32px; }
+.hero-search {
+  display: flex; gap: 0; max-width: 560px; margin: 0 auto 24px;
+  border-radius: 50px; overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+.hero-search input {
+  flex: 1; padding: 16px 24px; border: none; outline: none;
+  font-size: 1rem; border-radius: 50px 0 0 50px;
+}
+.hero-search .btn {
+  border-radius: 0 50px 50px 0; padding: 16px 28px;
+  font-size: 1rem; font-weight: 700;
+}
+.hero-actions { margin-top: 8px; }
+.hero-actions .btn-outline {
+  border-color: rgba(255,255,255,0.6); color: #fff;
+}
+.hero-actions .btn-outline:hover { background: rgba(255,255,255,0.15); }
+/* Tailwind-first home page styling lives in JSX. */
+.section { padding: 60px 20px; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.section-title { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+.see-all { color: var(--primary); font-weight: 600; font-size: 0.95rem; opacity: 0.7; }
+.see-all:hover { opacity: 1; text-decoration: underline; }
+
+.genre-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.genre-pill {
+  padding: 8px 20px; background: #fff; border: 2px solid var(--border);
+  border-radius: 50px; font-size: 0.9rem; font-weight: 600;
+  color: var(--text); transition: all 0.2s;
+}
+.genre-pill:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.features-section { background: var(--primary); padding: 80px 20px; color: #fff; }
+.features-section .section-title { color: #fff; margin-bottom: 40px; }
+.features-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 30px; }
+.feature-card { text-align: center; padding: 30px 20px; }
+.feature-icon { font-size: 2.5rem; margin-bottom: 16px; }
+.feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+.feature-card p  { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.5; }
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2rem; }
+  .hero-search { flex-direction: column; border-radius: 12px; }
+  .hero-search input { border-radius: 12px 12px 0 0; }
+  .hero-search .btn { border-radius: 0 0 12px 12px; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .features-grid { grid-template-columns: 1fr; }
+}

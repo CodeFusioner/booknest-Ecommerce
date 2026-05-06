@@ -1,0 +1,30 @@
+/* Tailwind-first detail page styling lives in JSX. */
+/* BookDetailPage.css */
+.book-detail-layout { display:grid; grid-template-columns:340px 1fr; gap:48px; margin-bottom:60px; }
+.book-cover-img { width:100%; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.18); }
+.book-actions { margin-top:20px; display:flex; flex-direction:column; gap:12px; }
+.qty-picker { display:flex; align-items:center; gap:16px; justify-content:center; border:2px solid var(--border); border-radius:10px; padding:8px; }
+.qty-btn { background:var(--primary); color:#fff; border:none; width:32px; height:32px; border-radius:6px; font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.qty-val { font-size:1.1rem; font-weight:700; min-width:30px; text-align:center; }
+.book-title  { font-size:2rem; font-weight:900; color:var(--primary); margin:12px 0 6px; line-height:1.2; }
+.book-author { font-size:1.1rem; color:var(--text-muted); margin-bottom:12px; }
+.book-meta   { font-size:0.9rem; color:var(--text-muted); margin-bottom:4px; }
+.book-price-row { display:flex; align-items:center; gap:16px; margin:20px 0; }
+.book-price  { font-size:2rem; font-weight:900; color:var(--secondary); }
+.book-rating-row { display:flex; align-items:center; gap:12px; margin-bottom:20px; font-size:0.95rem; color:var(--text-muted); }
+.book-description { margin-top:24px; }
+.book-description h3 { font-size:1.1rem; margin-bottom:10px; color:var(--primary); }
+.book-description p  { color:#555; line-height:1.8; }
+/* Reviews */
+.reviews-section { margin-top:20px; }
+.review-form  { margin-bottom:30px; }
+.review-form h3 { margin-bottom:18px; font-size:1.15rem; }
+.star-picker  { display:flex; gap:4px; margin-bottom:8px; }
+.reviews-list { display:flex; flex-direction:column; gap:16px; margin-top:20px; }
+.review-card  { }
+.review-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.review-comment { color:#555; line-height:1.7; margin-bottom:8px; }
+@media (max-width:900px) {
+  .book-detail-layout { grid-template-columns:1fr; }
+  .book-cover-img { max-width:300px; margin:0 auto; display:block; }
+}
