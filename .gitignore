@@ -1,0 +1,22 @@
+.DS_Store
+__MACOSX/
+.idea/
+
+# Java
+target/
+*.class
+*.jar
+
+# Node / React
+booknest-frontend/node_modules/
+booknest-frontend/build/
+booknest-frontend/coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/

@@ -1,0 +1,217 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  codec:
+    max-in-memory-size: 10MB
+
+  webflux:
+    multipart:
+      max-in-memory-size: 10MB
+      max-disk-usage-per-part: 10MB
+      max-parts: 10
+
+  cloud:
+    gateway:
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        corsConfigurations:
+          '[/**]':
+            allowedOriginPatterns:
+              - "http://localhost:3000"
+              - "http://localhost:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            allowCredentials: true
+            maxAge: 3600
+
+      routes:
+
+        # ── Swagger doc proxy routes (MUST be before service routes) ────────
+
+        - id: auth-service-docs
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api-docs/auth
+          filters:
+            - RewritePath=/api-docs/auth, /v3/api-docs
+
+        - id: book-service-docs
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api-docs/book
+          filters:
+            - RewritePath=/api-docs/book, /v3/api-docs
+
+        - id: cart-service-docs
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api-docs/cart
+          filters:
+            - RewritePath=/api-docs/cart, /v3/api-docs
+
+        - id: order-service-docs
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api-docs/order
+          filters:
+            - RewritePath=/api-docs/order, /v3/api-docs
+
+        - id: wallet-service-docs
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api-docs/wallet
+          filters:
+            - RewritePath=/api-docs/wallet, /v3/api-docs
+
+        - id: review-service-docs
+          uri: http://localhost:8086
+          predicates:
+            - Path=/api-docs/review
+          filters:
+            - RewritePath=/api-docs/review, /v3/api-docs
+
+        - id: notification-service-docs
+          uri: http://localhost:8087
+          predicates:
+            - Path=/api-docs/notification
+          filters:
+            - RewritePath=/api-docs/notification, /v3/api-docs
+
+        - id: wishlist-service-docs
+          uri: http://localhost:8088
+          predicates:
+            - Path=/api-docs/wishlist
+          filters:
+            - RewritePath=/api-docs/wishlist, /v3/api-docs
+
+        # ── Public service routes (no JWT) ───────────────────────────────────
+
+        - id: auth-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - JwtAuthentication
+
+        - id: book-service-upload
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/books/upload-cover
+          filters:
+            - JwtAuthentication
+            - name: RequestSize
+              args:
+                maxSize: 20MB
+
+        - id: book-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/books/**
+          filters:
+            - JwtAuthentication
+
+        # ── Protected service routes (JWT required) ──────────────────────────
+
+        - id: cart-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/cart/**
+          filters:
+            - JwtAuthentication
+
+        - id: order-service
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - JwtAuthentication
+
+        - id: wallet-service
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/wallet/**
+          filters:
+            - JwtAuthentication
+
+        - id: review-service
+          uri: http://localhost:8086
+          predicates:
+            - Path=/api/reviews/**
+          filters:
+            - JwtAuthentication
+
+        - id: notification-service
+          uri: http://localhost:8087
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - JwtAuthentication
+
+        - id: wishlist-service
+          uri: http://localhost:8088
+          predicates:
+            - Path=/api/wishlist/**
+          filters:
+            - JwtAuthentication
+
+# ── Springdoc / Swagger aggregation ──────────────────────────────────────────
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    # Each service appears as a selectable option in the dropdown
+    urls:
+      - name: 1. Auth Service
+        url: /api-docs/auth
+      - name: 2. Book Service
+        url: /api-docs/book
+      - name: 3. Cart Service
+        url: /api-docs/cart
+      - name: 4. Order Service
+        url: /api-docs/order
+      - name: 5. Wallet Service
+        url: /api-docs/wallet
+      - name: 6. Review Service
+        url: /api-docs/review
+      - name: 7. Notification Service
+        url: /api-docs/notification
+      - name: 8. Wishlist Service
+        url: /api-docs/wishlist
+    # Always show the first service by default
+    urls-primary-name: 1. Auth Service
+    # Expand operations by default
+    operations-sorter: alpha
+    tags-sorter: alpha
+    display-request-duration: true
+  api-docs:
+    path: /v3/api-docs
+
+# ── Actuator ──────────────────────────────────────────────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    com.booknest: DEBUG
+
+# ── JWT secret (must match auth-service) ─────────────────────────────────────
+jwt:
+  secret: ${JWT_SECRET:change-me-to-a-strong-256-bit-secret-before-running}

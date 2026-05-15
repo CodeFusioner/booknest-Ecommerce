@@ -1,0 +1,70 @@
+# =============================================================
+# application-docker.yml — API Gateway Docker Profile
+# =============================================================
+# Activated by: SPRING_PROFILES_ACTIVE=docker (set in docker-compose.yml)
+# Overrides the URIs in application.yml to use Docker container names.
+# The CORS config from application.yml is inherited automatically.
+# =============================================================
+
+spring:
+  cloud:
+    gateway:
+      routes:
+
+        # ── PUBLIC routes (no JWT required) ──────────────────────────────────────
+        - id: auth-service
+          uri: http://auth-service:8081
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - JwtAuthentication
+
+        - id: book-service
+          uri: http://book-service:8082
+          predicates:
+            - Path=/api/books/**
+          filters:
+            - JwtAuthentication
+
+        # ── PROTECTED routes (JWT token required) ────────────────────────────────
+        - id: cart-service
+          uri: http://cart-service:8083
+          predicates:
+            - Path=/api/cart/**
+          filters:
+            - JwtAuthentication   # ← validates token before forwarding
+
+        - id: order-service
+          uri: http://order-service:8084
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - JwtAuthentication
+
+        - id: wallet-service
+          uri: http://wallet-service:8085
+          predicates:
+            - Path=/api/wallet/**
+          filters:
+            - JwtAuthentication
+
+        - id: review-service
+          uri: http://review-service:8086
+          predicates:
+            - Path=/api/reviews/**
+          filters:
+            - JwtAuthentication
+
+        - id: notification-service
+          uri: http://notification-service:8087
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - JwtAuthentication
+
+        - id: wishlist-service
+          uri: http://wishlist-service:8088
+          predicates:
+            - Path=/api/wishlist/**
+          filters:
+            - JwtAuthentication
